@@ -7,7 +7,7 @@ WriteFlip is an open-source browser extension that fixes text typed with the wro
 Ever typed this?
 
 ```
-ghbdtn
+akuo
 ```
 
 And meant this?
