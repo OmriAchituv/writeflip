@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WriteFlip",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write first. Fix later. Detects text typed with the wrong keyboard layout and offers an instant, reversible fix.",
   "icons": {
     "128": "icon128.png"

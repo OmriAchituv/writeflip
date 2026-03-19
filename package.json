@@ -1,13 +1,13 @@
 {
   "name": "writeflip",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write first. Fix later. Detects text typed with the wrong keyboard layout.",
   "type": "module",
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
     "type-check": "tsc --noEmit",
-    "package": "npm run build && cd dist && zip -r ../writeflip-v0.1.0.zip . && cd .. && echo '✅ Package created: writeflip-v0.1.0.zip'"
+    "package": "npm run build && cd dist && zip -r ../writeflip-v0.1.1.zip . && cd .. && echo '✅ Package created: writeflip-v0.1.1.zip'"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.268",
