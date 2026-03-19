@@ -1,7 +1,7 @@
 import { checkContext } from '../detection/context';
 import { findConversion } from '../detection/conversion';
 import { loadDictionaries } from '../detection/dictionary';
-import { convertText } from '../detection/layouts';
+import { flipText } from '../detection/layouts';
 import { createSuggestionUI } from './suggestion';
 import { setCaretPosition, getElementText, setElementText, isInputElement } from '../utils/dom';
 import { getShortcutPreference, parseShortcut, matchesShortcut, type ShortcutConfig } from '../utils/shortcuts';
@@ -105,19 +105,7 @@ function initWriteFlip(): void {
       return;
     }
 
-    const flip = (text: string): string => {
-      const asEnglishToHebrew = convertText(text, 'english', 'hebrew');
-      if (asEnglishToHebrew !== text) {
-        return asEnglishToHebrew;
-      }
-      const asHebrewToEnglish = convertText(text, 'hebrew', 'english');
-      if (asHebrewToEnglish !== text) {
-        return asHebrewToEnglish;
-      }
-      return text;
-    };
-
-    const flipped = flip(selectedText);
+    const flipped = flipText(selectedText);
     if (flipped === selectedText) {
       return;
     }

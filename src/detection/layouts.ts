@@ -6,7 +6,8 @@ export interface LayoutMapping {
   map: Record<string, string>;
 }
 
-const HEBREW_TO_ENGLISH: Record<string, string> = {
+// English key label → Hebrew character produced on that key
+const TO_HEBREW: Record<string, string> = {
   'q': '/',
   'w': '\'',
   'e': 'ק',
@@ -46,13 +47,14 @@ const HEBREW_TO_ENGLISH: Record<string, string> = {
   '/': '.',
 };
 
-const ENGLISH_TO_HEBREW: Record<string, string> = Object.fromEntries(
-  Object.entries(HEBREW_TO_ENGLISH).map(([key, value]) => [value, key])
+// Hebrew character → English key label on that position (inverse of TO_HEBREW)
+const TO_ENGLISH: Record<string, string> = Object.fromEntries(
+  Object.entries(TO_HEBREW).map(([key, value]) => [value, key])
 );
 
 const MAPPINGS: LayoutMapping[] = [
-  { from: 'english', to: 'hebrew', map: ENGLISH_TO_HEBREW },
-  { from: 'hebrew', to: 'english', map: HEBREW_TO_ENGLISH },
+  { from: 'english', to: 'hebrew', map: TO_HEBREW },
+  { from: 'hebrew', to: 'english', map: TO_ENGLISH },
 ];
 
 export function convertText(text: string, from: Layout, to: Layout): string {
@@ -69,6 +71,40 @@ export function convertText(text: string, from: Layout, to: Layout): string {
       return char === lower ? mapped : mapped.toUpperCase();
     })
     .join('');
+}
+
+type Script = 'hebrew' | 'latin' | 'ambiguous';
+
+function detectScript(text: string): Script {
+  let hebrew = 0;
+  let latin = 0;
+  for (const char of text) {
+    if (char >= '\u0590' && char <= '\u05FF') hebrew++;
+    else if ((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z')) latin++;
+  }
+  if (hebrew > 0 && latin === 0) return 'hebrew';
+  if (latin > 0 && hebrew === 0) return 'latin';
+  return 'ambiguous';
+}
+
+export function flipText(text: string): string {
+  const script = detectScript(text);
+
+  if (script === 'hebrew') {
+    return convertText(text, 'hebrew', 'english');
+  }
+  if (script === 'latin') {
+    return convertText(text, 'english', 'hebrew');
+  }
+
+  // Ambiguous (only punctuation/numbers): try English→Hebrew first
+  const toHebrew = convertText(text, 'english', 'hebrew');
+  if (toHebrew !== text) return toHebrew;
+
+  const toEnglish = convertText(text, 'hebrew', 'english');
+  if (toEnglish !== text) return toEnglish;
+
+  return text;
 }
 
 export function getAllLayouts(): Layout[] {
